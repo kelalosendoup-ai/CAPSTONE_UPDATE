@@ -1,0 +1,626 @@
+/* ══════════════════════════════════════════════════════════════
+   FITVISION DASHBOARD - THREE COLUMN LAYOUT
+   ══════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(213, 232, 240, 0.95) 0%, rgba(184, 217, 232, 0.95) 30%, rgba(154, 200, 221, 0.95) 60%, rgba(124, 183, 209, 0.95) 100%);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+/* Background image overlay */
+.dashboard-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/public/assets/images/background-image.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dashboard-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════════════════════════════ */
+.dashboard-header {
+  position: fixed;
+  padding-top: 5rem;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 3rem;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #4a4a4a;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #4ECDC4;
+}
+
+.login-button {
+  background: linear-gradient(135deg, #5DD9D1 0%, #4ECDC4 50%, #3FA8A0 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.35);
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(78, 205, 196, 0.45);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MAIN CONTENT
+   ══════════════════════════════════════════════════════════════ */
+.main-content {
+  padding: 1.5rem 3rem;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.title-section {
+  margin-bottom: 1rem;
+}
+
+.main-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   THREE COLUMN LAYOUT - MEASUREMENTS | MODEL | GENDER
+   ══════════════════════════════════════════════════════════════ */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 350px 1fr 350px;
+  gap: 1.25rem;
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LEFT SECTION - MEASUREMENTS ONLY
+   ══════════════════════════════════════════════════════════════ */
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 750px;
+}
+
+.measurements-form {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 252, 253, 0.98) 100%);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(78, 205, 196, 0.12);
+  border: 1px solid rgba(78, 205, 196, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.measurement-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.measurement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.measurement-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  letter-spacing: 0.2px;
+}
+
+.measurement-value {
+  background: linear-gradient(135deg, #D4F5F3 0%, #B8EDE9 100%);
+  color: #1a1a1a;
+  padding: 0.3rem 0.75rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  min-width: 50px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(78, 205, 196, 0.2);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SLIDER STYLING
+   ══════════════════════════════════════════════════════════════ */
+.slider-container {
+  position: relative;
+  height: 6px;
+  width: 100%;
+}
+
+.slider-track-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #E8F5F4 0%, #D4EBE9 100%);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.slider-track-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #5DD9D1 0%, #4ECDC4 50%, #3FA8A0 100%);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: width 0.2s ease;
+  box-shadow: 0 2px 6px rgba(78, 205, 196, 0.3);
+}
+
+.measurement-slider {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+  z-index: 2;
+}
+
+.measurement-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2.5px solid #4ECDC4;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(78, 205, 196, 0.4);
+  transition: all 0.2s ease;
+}
+
+.measurement-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 3px 14px rgba(78, 205, 196, 0.5);
+}
+
+.measurement-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2.5px solid #4ECDC4;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(78, 205, 196, 0.4);
+  transition: all 0.2s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   UNIT TOGGLE
+   ══════════════════════════════════════════════════════════════ */
+.unit-toggle {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 252, 253, 0.98) 100%);
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(78, 205, 196, 0.12);
+  border: 1px solid rgba(78, 205, 196, 0.1);
+}
+
+.unit-btn {
+  flex: 1;
+  padding: 0.65rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.unit-btn:hover {
+  background: linear-gradient(135deg, #F0FBFA 0%, #E5F7F6 100%);
+  color: #2a2a2a;
+}
+
+.unit-btn.active {
+  background: linear-gradient(135deg, #D4F5F3 0%, #B8EDE9 100%);
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(78, 205, 196, 0.2);
+}
+
+.privacy-note {
+  font-size: 0.8rem;
+  color: #999;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CENTER SECTION - MODEL VIEWER
+   ══════════════════════════════════════════════════════════════ */
+.viewer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.model-viewer-card {
+  background: linear-gradient(135deg, #2A2E3F 0%, #1E2232 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 
+    0 10px 35px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(78, 205, 196, 0.1) inset;
+  overflow: hidden;
+  width: 450px;
+  height: 750px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(78, 205, 196, 0.15);
+  position: relative;
+}
+
+.model-viewer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 50%,
+    rgba(78, 205, 196, 0.03) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.model-viewer-card > div {
+  border-radius: 14px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.model-viewer-card::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 50px;
+  height: 50px;
+  border-top: 3px solid rgba(78, 205, 196, 0.3);
+  border-right: 3px solid rgba(78, 205, 196, 0.3);
+  border-radius: 0 6px 0 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.try-on-button {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT SECTION - GENDER & SKIN TONE
+   ══════════════════════════════════════════════════════════════ */
+.form-group {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 252, 253, 0.98) 100%);
+  border-radius: 18px;
+  padding: 1.5rem;
+  padding-bottom: 25rem;
+  box-shadow: 0 4px 20px rgba(78, 205, 196, 0.12);
+  border: 1px solid rgba(78, 205, 196, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GENDER SELECTION
+   ══════════════════════════════════════════════════════════════ */
+.gender-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.gender-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: white;
+  border: 2px solid #E0F0F3;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a4a4a;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gender-btn:hover {
+  border-color: #4ECDC4;
+  background: linear-gradient(135deg, #F0FBFA 0%, #E5F7F6 100%);
+  transform: translateY(-2px);
+}
+
+.gender-btn.active {
+  background: linear-gradient(135deg, #D4F5F3 0%, #B8EDE9 100%);
+  border-color: #4ECDC4;
+  color: #1a1a1a;
+  box-shadow: 0 3px 12px rgba(78, 205, 196, 0.3);
+  transform: translateY(-2px);
+}
+
+.gender-icon {
+  font-size: 1.1rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SKIN TONE SELECTION
+   ══════════════════════════════════════════════════════════════ */
+.skin-tone-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.skin-tone-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: white;
+  border: 2px solid #E0F0F3;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.skin-tone-btn:hover {
+  border-color: #4ECDC4;
+  background: linear-gradient(135deg, #F0FBFA 0%, #E5F7F6 100%);
+  transform: translateY(-2px);
+}
+
+.skin-tone-btn.active {
+  border-color: #4ECDC4;
+  background: linear-gradient(135deg, #D4F5F3 0%, #B8EDE9 100%);
+  box-shadow: 0 3px 12px rgba(78, 205, 196, 0.3);
+  transform: translateY(-2px);
+}
+
+.skin-tone-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2.5px solid #f0f0f0;
+  transition: all 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.skin-tone-btn.active .skin-tone-circle {
+  border-color: #4ECDC4;
+  transform: scale(1.1);
+  box-shadow: 0 3px 10px rgba(78, 205, 196, 0.4);
+}
+
+.skin-tone-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  text-align: center;
+}
+
+.skin-tone-btn.active .skin-tone-label {
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OK BUTTON
+   ══════════════════════════════════════════════════════════════ */
+.ok-button {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #5DD9D1 0%, #4ECDC4 50%, #3FA8A0 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 3px 12px rgba(78, 205, 196, 0.35);
+}
+
+.ok-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(78, 205, 196, 0.45);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 1400px) {
+  .content-wrapper {
+    grid-template-columns: 320px 1fr 320px;
+    gap: 1.5rem;
+  }
+
+  .model-viewer-card {
+    width: 400px;
+    height: 700px;
+  }
+
+  .try-on-button {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .left-section,
+  .form-group {
+    height: auto;
+  }
+
+  .model-viewer-card {
+    width: 100%;
+    max-width: 450px;
+    height: 700px;
+  }
+
+  .try-on-button {
+    max-width: 450px;
+  }
+
+  .viewer-section {
+    order: 2;
+  }
+
+  .form-group {
+    order: 3;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 1.9rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .model-viewer-card {
+    height: 600px;
+  }
+
+  .measurements-form {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    padding: 1rem;
+  }
+
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .model-viewer-card {
+    height: 550px;
+  }
+}

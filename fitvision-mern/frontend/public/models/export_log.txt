@@ -1,0 +1,23 @@
+======================================================================
+EXPORT LOG - FEMALE MODEL v2 (with leg/torso/hip)
+======================================================================
+Timestamp: 2026-02-12 23:39:27.521633
+Output path requested: C:\Users\princ\Downloads\LOGIN-demo\fitvision-mern\frontend\public\models\female-body-morphs.glb
+Output path exists before export: False
+Output directory: C:\Users\princ\Downloads\LOGIN-demo\fitvision-mern\frontend\public\models
+Output directory exists: True
+Blender version: 5.0.1
+Current blend file: NOT SAVED
+Working directory: C:\Program Files\Blender Foundation\Blender 5.0
+
+Object selected: female-base
+Shape keys count: 19
+
+Calling bpy.ops.export_scene.gltf()...
+Export command completed (no exception)
+
+Checking file locations:
+✓ FOUND at requested path: C:\Users\princ\Downloads\LOGIN-demo\fitvision-mern\frontend\public\models\female-body-morphs.glb
+  File size: 31173.56 KB
+
+Export result: SUCCESS
